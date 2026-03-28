@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💪 FitPlate | Diet Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span>💪</span>
+                <h1>FitPlate</h1>
+                <span>🥗</span>
+            </div>
+            <p class="tagline">Track your macros • Achieve your goals</p>
+        </header>
+
+        <!-- User Profile Section -->
+        <div class="profile-card">
+            <h3>👤 Your Profile</h3>
+            <div class="profile-inputs">
+                <input type="text" id="userName" placeholder="Your Name" value="Fitness Enthusiast">
+                <select id="goal">
+                    <option value="weight-loss">🔥 Weight Loss</option>
+                    <option value="maintain">⚖️ Maintain Weight</option>
+                    <option value="muscle-gain">💪 Muscle Gain</option>
+                </select>
+                <button id="updateProfileBtn" class="btn-small">Update</button>
+            </div>
+            <div class="daily-goals" id="dailyGoals">
+                <div class="goal-item">
+                    <span>🎯 Daily Calories:</span>
+                    <strong id="calorieGoal">2000</strong>
+                </div>
+                <div class="goal-item">
+                    <span>🥩 Protein:</span>
+                    <strong id="proteinGoal">100g</strong>
+                </div>
+                <div class="goal-item">
+                    <span>🍚 Carbs:</span>
+                    <strong id="carbsGoal">250g</strong>
+                </div>
+                <div class="goal-item">
+                    <span>🥑 Fats:</span>
+                    <strong id="fatsGoal">55g</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Summary -->
+        <div class="summary-card">
+            <h3>📊 Today's Intake</h3>
+            <div class="macro-progress">
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>🔥 Calories</span>
+                        <span id="caloriesConsumed">0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="calorieFill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>🥩 Protein (g)</span>
+                        <span id="proteinConsumed">0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill protein-fill" id="proteinFill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>🍚 Carbs (g)</span>
+                        <span id="carbsConsumed">0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill carbs-fill" id="carbsFill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-label">
+                        <span>🥑 Fats (g)</span>
+                        <span id="fatsConsumed">0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill fats-fill" id="fatsFill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="motivation" id="motivationMsg">✨ You're doing great! Keep going! ✨</div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="all">All Foods 🍽️</button>
+            <button class="tab-btn" data-category="breakfast">Breakfast 🍳</button>
+            <button class="tab-btn" data-category="lunch">Lunch 🥗</button>
+            <button class="tab-btn" data-category="dinner">Dinner 🍲</button>
+            <button class="tab-btn" data-category="snacks">Snacks 🍎</button>
+            <button class="tab-btn" data-category="protein">Protein 💪</button>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="search-section">
+            <input type="text" id="searchInput" placeholder="🔍 Search foods..." class="search-input">
+            <select id="sortFilter" class="sort-select">
+                <option value="name">Sort by Name</option>
+                <option value="calories">Sort by Calories (Low to High)</option>
+                <option value="protein">Sort by Protein (High to Low)</option>
+            </select>
+        </div>
+
+        <!-- Food Grid -->
+        <div class="food-grid" id="foodGrid"></div>
+
+        <!-- Add Custom Food Button -->
+        <button class="add-food-btn" id="addFoodBtn">+ Add Custom Food</button>
+
+        <!-- Custom Food Modal -->
+        <div class="modal" id="foodModal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3>🍽️ Add Custom Food</h3>
+                <input type="text" id="customFoodName" placeholder="Food Name">
+                <input type="number" id="customCalories" placeholder="Calories">
+                <input type="number" id="customProtein" placeholder="Protein (g)">
+                <input type="number" id="customCarbs" placeholder="Carbs (g)">
+                <input type="number" id="customFats" placeholder="Fats (g)">
+                <select id="customCategory">
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="snacks">Snacks</option>
+                    <option value="protein">Protein</option>
+                </select>
+                <button id="saveCustomFood">Save Food</button>
+            </div>
+        </div>
+
+        <!-- Meal Log -->
+        <div class="meal-log">
+            <h3>📝 Today's Meals</h3>
+            <div id="mealList"></div>
+            <button id="resetDayBtn" class="reset-btn">Reset Today</button>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
